@@ -1,0 +1,49 @@
+{
+  "name": "envcapsule",
+  "version": "0.1.0",
+  "description": "EnvCapsule CLI: checkpoint an AI-agent workspace into a signed, content-addressed capsule, diff checkpoints, export a .capsule, verify it offline, restore it anywhere and print the resume plan.",
+  "license": "Apache-2.0",
+  "author": "Zelfinberg Studios",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zelfinberg-cloud/envcapsule.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/zelfinberg-cloud/envcapsule#readme",
+  "bugs": {
+    "url": "https://github.com/zelfinberg-cloud/envcapsule/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "sandbox",
+    "checkpoint",
+    "snapshot",
+    "cli",
+    "resume",
+    "e2b",
+    "modal",
+    "daytona",
+    "docker"
+  ],
+  "type": "module",
+  "bin": {
+    "envcapsule": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/chmod.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@envcapsule/core": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

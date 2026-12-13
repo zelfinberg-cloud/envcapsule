@@ -1,0 +1,54 @@
+name: "EnvCapsule checkpoint"
+description: "Checkpoint the workspace into a signed, content-addressed .capsule and upload it as an artifact so an agent task can resume anywhere."
+author: "Zelfinberg Studios"
+branding:
+  icon: "package"
+  color: "blue"
+inputs:
+  path:
+    description: "Workspace folder to checkpoint (relative to GITHUB_WORKSPACE)."
+    required: false
+    default: "."
+  name:
+    description: "Capsule name, also used for the artifact and file name."
+    required: false
+    default: "workspace"
+  label:
+    description: "Checkpoint label. Defaults to the workflow name and run number."
+    required: false
+    default: ""
+  upload:
+    description: "Upload the .capsule with actions/upload-artifact."
+    required: false
+    default: "true"
+  retention-days:
+    description: "Artifact retention in days."
+    required: false
+    default: "7"
+outputs:
+  capsule-path:
+    description: "Absolute path of the exported .capsule."
+    value: ${{ steps.capsule.outputs.capsule-path }}
+  checkpoint-hash:
+    description: "SHA-256 of the new checkpoint."
+    value: ${{ steps.capsule.outputs.checkpoint-hash }}
+  files:
+    description: "Number of files captured."
+    value: ${{ steps.capsule.outputs.files }}
+runs:
+  using: "composite"
+  steps:
+    - id: capsule
+      shell: bash
+      run: node "${{ github.action_path }}/dist/index.js"
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_NAME: ${{ inputs.name }}
+        INPUT_LABEL: ${{ inputs.label }}
+    - if: inputs.upload == 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.name }}-capsule
+        path: ${{ steps.capsule.outputs.capsule-path }}
+        retention-days: ${{ inputs.retention-days }}
+        if-no-files-found: error

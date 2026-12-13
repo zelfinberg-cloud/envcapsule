@@ -1,0 +1,21 @@
+{
+  "name": "@envcapsule/action",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub Action: checkpoint the workspace into a signed .capsule and upload it as an artifact.",
+  "license": "Apache-2.0",
+  "author": "Zelfinberg Studios",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit && node scripts/bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@envcapsule/core": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "@envcapsule/core",
+  "version": "0.1.0",
+  "description": "EnvCapsule core: portable, content-addressed, Ed25519-signed capsules of AI-agent workspaces (files, environment manifest, task state, command log, resume plan). Checkpoint, diff, export, verify and restore anywhere.",
+  "license": "Apache-2.0",
+  "author": "Zelfinberg Studios",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zelfinberg-cloud/envcapsule.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/zelfinberg-cloud/envcapsule#readme",
+  "bugs": {
+    "url": "https://github.com/zelfinberg-cloud/envcapsule/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "sandbox",
+    "checkpoint",
+    "snapshot",
+    "workspace",
+    "content-addressed",
+    "ed25519",
+    "rfc8785",
+    "e2b",
+    "modal",
+    "daytona",
+    "resume"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@noble/ed25519": "3.3.0",
+    "@noble/hashes": "2.5.0",
+    "canonicalize": "5.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false
+}

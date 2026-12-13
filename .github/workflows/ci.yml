@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Action bundle is up to date
+        run: git diff --exit-code packages/action/dist
+      - name: CLI end-to-end demo (no network)
+        run: bash scripts/demo-cli.sh
+      - run: pnpm --filter @envcapsule/web exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: artifacts/*.png
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkpoint this repository and upload the capsule
+        id: capsule
+        uses: ./packages/action
+        with:
+          path: packages/core/src
+          name: envcapsule-core-src
+          retention-days: "1"
+      - name: Outputs are set
+        run: |
+          test -f "${{ steps.capsule.outputs.capsule-path }}"
+          test -n "${{ steps.capsule.outputs.checkpoint-hash }}"
+          test "${{ steps.capsule.outputs.files }}" -gt 5

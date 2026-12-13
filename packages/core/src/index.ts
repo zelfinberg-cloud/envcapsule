@@ -1,0 +1,13 @@
+export * from "./types.js";
+export * from "./util.js";
+export * from "./capsule.js";
+export * from "./diff.js";
+export * from "./tar.js";
+export * from "./bundle.js";
+export * from "./resume.js";
+export * from "./demo.js";
+export { CapsuleError } from "./crypto/errors.js";
+export { canonicalize, parseStrictJson, type JsonValue } from "./crypto/jcs.js";
+export { sha256Hex, sha256Canonical, artifactSha256, withoutSignature } from "./crypto/hash.js";
+export { generateKeyPair, keyPairFromSeed, publicKeyFromPrivate, type Ed25519KeyPair } from "./crypto/ed25519.js";
+export { base64urlEncode, base64urlDecodeStrict, utf8Encode } from "./crypto/encoding.js";
